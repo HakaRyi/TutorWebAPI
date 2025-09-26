@@ -168,7 +168,24 @@ function Dashboard() {
                                             </Button>
                                         </div>
                                     </div>
-                                    <div className={cx('requestContainer')}></div>
+                                    <div
+                                        className={cx('requestContainer', { open: openIds.includes(item.id) })}
+                                        aria-expanded={openIds.includes(item.id)}
+                                    >
+                                        {requests[item.id]?.length > 0 ? (
+                                            requests[item.id].map((request, index) => (
+                                                <div key={index} className={cx('requestItem')}>
+                                                    <div className={cx('senderName')}>Sender: {request.senderName}</div>
+                                                    <div className={cx('requestMessage')}>
+                                                        Message: {request.description}
+                                                    </div>
+                                                    <div className={cx('requestDate')}>Date: {request.createdAt}</div>
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <div className={cx('noRequests')}>No requests</div>
+                                        )}
+                                    </div>
                                 </>
                             );
                         })}

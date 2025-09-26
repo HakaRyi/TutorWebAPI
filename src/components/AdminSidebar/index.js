@@ -30,14 +30,6 @@ function AdminSidebar() {
                 >
                     Account Manager
                 </Button>
-                <Button
-                    onClick={() => navigate(routes.admin_applicationM)}
-                    className={cx('btn', {
-                        active: location.pathname === routes.admin_applicationM,
-                    })}
-                >
-                    Applications
-                </Button>
             </div>
         </div>
     );

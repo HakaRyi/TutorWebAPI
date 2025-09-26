@@ -56,7 +56,7 @@ const UserDetailPage = () => {
     useEffect(() => {
         const fetchCurrentUser = async () => {
             try {
-                const storedId = localStorage.getItem('userId');
+                const storedId = sessionStorage.getItem('userId');
                 if (!storedId) return;
                 const res = await axiosClient.get(`/Auth/getUser/${storedId}`);
                 setCurrentUser(res);
@@ -167,6 +167,9 @@ const UserDetailPage = () => {
             alert('Không thể xoá đánh giá.');
         }
     };
+
+    console.log('User data:', user);
+    console.log('Current user:', currentUser);
 
     if (!user || !currentUser) return <div className={styles.loading}>Đang tải dữ liệu...</div>;
     const profile = user.pRofileResponse;

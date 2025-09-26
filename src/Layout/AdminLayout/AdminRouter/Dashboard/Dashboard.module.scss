@@ -115,3 +115,97 @@
     right: 12px;
     transform: translateY(-50%);
 }
+
+.requestContainer {
+    margin: 8px 12px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff, #fbfbfb);
+    box-shadow: 0 6px 20px rgba(15, 20, 30, 0.06);
+    border: 1px solid rgba(30, 40, 50, 0.06);
+    overflow: hidden;
+    transition: max-height 360ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease, padding 240ms ease;
+    max-height: 0; /* collapsed */
+    opacity: 0;
+    padding: 0 12px; /* padding nhỏ khi đóng */
+    will-change: max-height, opacity;
+    position: relative;
+    /* accent bar trái */
+    &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: linear-gradient(180deg, #6ee7b7, #34d399); /* accent màu xanh */
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+        transform-origin: left;
+        opacity: 0.95;
+    }
+}
+.requestContainer.open {
+    max-height: 800px;
+    opacity: 1;
+    padding: 12px;
+}
+
+/* mỗi item request */
+.requestItem {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transform: translateY(-6px);
+    opacity: 0;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+}
+
+.requestContainer.open .requestItem {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.senderName {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.requestMessage {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+.requestDate {
+    font-size: 12px;
+    color: #666;
+}
+
+.noRequests {
+    padding: 10px;
+    color: #666;
+    text-align: center;
+    font-style: italic;
+}
+.requestContainer.open .requestItem:nth-child(1) {
+    transition-delay: 0ms;
+}
+.requestContainer.open .requestItem:nth-child(2) {
+    transition-delay: 40ms;
+}
+.requestContainer.open .requestItem:nth-child(3) {
+    transition-delay: 80ms;
+}
+.requestContainer.open .requestItem:nth-child(4) {
+    transition-delay: 120ms;
+}
+.requestContainer.open .requestItem:nth-child(5) {
+    transition-delay: 160ms;
+}
+.requestContainer.open .requestItem:nth-child(6) {
+    transition-delay: 200ms;
+}

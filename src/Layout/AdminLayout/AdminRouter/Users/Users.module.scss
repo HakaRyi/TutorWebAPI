@@ -1,0 +1,197 @@
+.page {
+    padding: 20px;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.title {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.search {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    min-width: 220px;
+}
+.select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+.refreshBtn {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+}
+
+.main {
+    background: transparent;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+}
+.card {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(12, 12, 12, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+.cardLeft {
+    width: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.cardBody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.nameRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.fullname {
+    font-weight: 700;
+}
+.email {
+    font-size: 0.9rem;
+    color: #666;
+}
+.roleBadge {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+.metaRow {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: #555;
+    font-size: 0.9rem;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.btn {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    background: #fff;
+    cursor: pointer;
+}
+.btn.edit {
+    background: linear-gradient(90deg, #fff, #f7fbff);
+}
+.btn.primary {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+}
+.btn.danger {
+    background: #fff5f5;
+    border-color: #ffb3b3;
+}
+
+.btn.enable {
+    background: #f5fff6;
+    border-color: #b3ffbb;
+}
+
+.placeholder,
+.error,
+.empty {
+    padding: 18px;
+    text-align: center;
+    color: #666;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+.pageBtn {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+.pageInfo {
+    color: #666;
+}
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 6, 6, 0.35);
+    z-index: 60;
+}
+.modal {
+    width: 420px;
+    background: #fff;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(2, 6, 23, 0.4);
+}
+.formRow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0;
+}
+.formRow input,
+.formRow select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+.confirmBox {
+    width: 420px;
+    background: #fff;
+    padding: 18px;
+    border-radius: 10px;
+}
+.active {
+    color: green;
+}
+.inactive {
+    color: red;
+}

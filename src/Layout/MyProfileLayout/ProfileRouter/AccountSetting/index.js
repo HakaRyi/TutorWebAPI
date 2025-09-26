@@ -132,6 +132,7 @@ function AccountSetting() {
         (async () => {
             await getInfor();
         })();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
@@ -151,12 +152,14 @@ function AccountSetting() {
                 setSelectedYear(birthYear.toString());
             }
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user]);
 
     useEffect(() => {
         if (user && selectedYear) {
             user.age = currentYear - parseInt(selectedYear);
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedYear]);
 
     const handleImageUpload = (url) => {
@@ -168,51 +171,58 @@ function AccountSetting() {
         const sex = user.sex === 'Male' ? 1 : 2;
         const role = user.role === 'Student' ? 1 : 2;
 
-        fetch('https://localhost:7069/api/Auth/me', {
-            method: 'PUT',
-            headers: {
-                Accept: '*/*',
-                'Content-Type': 'application/json',
-            },
-            credentials: 'include',
-            body: JSON.stringify({
-                username: user.username,
-                email: email || user.email,
-                phoneNumber: phone || user.phoneNumber || null,
-                age: user.age || null,
-                sex: sex,
-                role: role,
-                fullname: fullname || user.fullname,
-                address: address || user.address,
-                avatarUrl: avatarUrl || user.avatarUrl || null,
-                certificate: user.certificate || null,
-                description: description || null,
-                location: location || null,
-                gradeId: grade || user.grade || null,
-            }),
-        })
-            .then((res) => res.text())
-            .then((data) => {
-                const updatedUser = {
-                    ...user,
+        var loadData = async () => {
+            await fetch('https://localhost:7069/api/Auth/me', {
+                method: 'PUT',
+                headers: {
+                    Accept: '*/*',
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
+                body: JSON.stringify({
                     username: user.username,
-                    email,
-                    phoneNumber: phone,
-                    age: user.age,
-                    sex,
-                    role,
-                    fullname,
-                    address,
-                    avatarUrl,
-                    certificate: user.certificate,
-                    description,
-                    location,
-                    gradeId: grade,
-                };
-                setUser(updatedUser);
-                localStorage.setItem('user', JSON.stringify(updatedUser));
-                setIsModalOpen(true);
-            });
+                    email: email || user.email,
+                    phoneNumber: phone || user.phoneNumber || null,
+                    age: user.age || null,
+                    sex: sex,
+                    role: role,
+                    fullname: fullname || user.fullname,
+                    address: address || user.address,
+                    avatarUrl: avatarUrl || user.avatarUrl || null,
+                    certificate: user.certificate || null,
+                    description: description || null,
+                    location: location || null,
+                    gradeId: grade || user.grade || null,
+                }),
+            })
+                .then((res) => res.text())
+                .then((data) => {
+                    const updatedUser = {
+                        ...user,
+                        username: user.username,
+                        email: email || user.email,
+                        phoneNumber: phone || user.phoneNumber,
+                        age: selectedYear || user.age,
+                        sex,
+                        role,
+                        fullname: fullname || user.fullname,
+                        address: address || user.address,
+                        avatarUrl: avatarUrl || user.avatarUrl,
+                        certificate: user.certificate,
+                        pRofileResponse: {
+                            ...user.pRofileResponse,
+                            description: description || user.pRofileResponse?.description,
+                            location: location || user.pRofileResponse?.location,
+                            grade: grade || user.pRofileResponse?.grade,
+                        },
+                    };
+
+                    setUser(updatedUser);
+                    localStorage.setItem('user', JSON.stringify(updatedUser));
+                    setIsModalOpen(true);
+                });
+        };
+        loadData();
     };
 
     return (
@@ -245,11 +255,7 @@ function AccountSetting() {
                 </div>
                 <div className={cx('container')}>
                     <span>Location</span>
-                    <select
-                        value={location}
-                        onChange={(e) => setLocation(Number(e.target.value))}
-                        className={cx('input')}
-                    >
+                    <select value={location} onChange={(e) => setLocation(e.target.value)} className={cx('input')}>
                         <option value="">-- Select Location --</option>
                         {locations.map((loc) => (
                             <option key={loc.value} value={loc.value}>
